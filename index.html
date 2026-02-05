@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Санал хүсэлт</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      padding: 35px 40px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      margin-bottom: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      resize: none;
+    }
+
+    button {
+      background: #4a90e2;
+      color: white;
+      border: none;
+      padding: 12px 26px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="box">
+    <h2>
+      Дүүгийнхээ шүдийг янзлуулах талаар<br>
+      туславал ямар вэ бодлоо бичнэ үү?
+    </h2>
+
+    <textarea id="message" placeholder="Энд бодлоо бичнэ үү..."></textarea>
+
+    <button onclick="sendMail()">OK</button>
+  </div>
+
+  <script>
+    function sendMail() {
+      const text = document.getElementById("message").value;
+
+      if (!text.trim()) {
+        alert("Санал хоосон байна!");
+        return;
+      }
+
+      const email = "ankhaaa792@gmail.com";
+      const subject = "Санал хүсэлт";
+      const body = encodeURIComponent(text);
+
+      window.location.href =
+        `mailto:${email}?subject=${subject}&body=${body}`;
+    }
+  </script>
+
+</body>
+</html>
